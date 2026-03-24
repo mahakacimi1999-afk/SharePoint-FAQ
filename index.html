@@ -1,0 +1,59 @@
+<style>
+.faq-wrap { display: flex; gap: 48px; padding: 2rem 0; align-items: flex-start; }
+.faq-left h2 { font-size: 28px; font-weight: 500; margin: 0 0 8px; color: #111; }
+.faq-left { min-width: 160px; }
+.faq-divider { width: 48px; height: 2px; background: #ccc; margin-top: 8px; }
+.faq-right { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.faq-item { border: 1px solid #e0e0e0; border-radius: 12px; overflow: hidden; background: #f5f5f5; }
+.faq-question { display: flex; align-items: center; gap: 12px; padding: 16px 20px; cursor: pointer; font-size: 15px; font-weight: 500; color: #111; user-select: none; }
+.faq-icon { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #aaa; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #555; flex-shrink: 0; transition: transform 0.2s; }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s; padding: 0 20px; font-size: 14px; color: #555; line-height: 1.6; }
+.faq-item.open .faq-answer { max-height: 200px; padding: 0 20px 16px; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-btn-wrap { text-align: center; margin-top: 24px; }
+.faq-btn { display: inline-block; padding: 12px 28px; background: #111; color: #fff; border-radius: 999px; font-size: 14px; font-weight: 500; cursor: pointer; border: none; }
+.faq-btn:hover { opacity: 0.8; }
+</style>
+
+<div class="faq-wrap">
+  <div class="faq-left">
+    <h2>FAQ</h2>
+    <div class="faq-divider"></div>
+  </div>
+  <div class="faq-right">
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-icon">+</span> Comment faire pour ... ?
+      </div>
+      <div class="faq-answer">Décrivez ici la réponse à cette question fréquente.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-icon">+</span> Où trouver ... ?
+      </div>
+      <div class="faq-answer">Décrivez ici la réponse à cette question fréquente.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-icon">+</span> Qui contacter pour ... ?
+      </div>
+      <div class="faq-answer">Décrivez ici la réponse à cette question fréquente.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-icon">+</span> De quelle manière pour ... ?
+      </div>
+      <div class="faq-answer">Décrivez ici la réponse à cette question fréquente.</div>
+    </div>
+    <div class="faq-btn-wrap">
+      <button class="faq-btn" onclick="window.location.href='LIEN_VERS_TA_PAGE_FAQ'">voir toute la FAQ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  item.classList.toggle('open');
+}
+</script>
